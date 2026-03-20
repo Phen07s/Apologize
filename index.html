@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Maaf & Selamat Lebaran 1447H - Untuk Pika</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    
+    <div class="bg-image"></div>
+    <div id="particles-js"></div>
+
+    <div id="coverPage" class="screen">
+        <div class="cover-content">
+            <h1 class="cover-title"><i class="fas fa-moon moon-icon"></i> Selamat Hari Raya<br>Idul Fitri 1447 H</h1>
+            <p class="cover-subtitle">MOHON MAAF LAHIR DAN BATIN, SEMOGA IDUL FITRI INI MENJADI AWAL BARU PENUH KEBAHAGIAAN</p>
+            <button id="startBtn" class="action-button"><i class="fas fa-envelope-open-heart"></i> Buka Pesan</button>
+        </div>
+    </div>
+
+    <div class="main-container hidden" id="mainContainer">
+        
+        <button id="backBtn" class="back-button"><i class="fas fa-arrow-left"></i> Kembali</button>
+
+        <div id="heartBuilder" class="heart-builder">
+            <div class="heart-part left"></div>
+            <div class="heart-part right"></div>
+            <div class="heart-center"></div>
+        </div>
+
+        <div class="envelope-wrapper">
+            <div class="envelope">
+                <div class="flap"></div>
+                <div class="pocket"></div>
+                
+                <div class="letter" id="letterPreview">
+                    <div class="click-hint"><i class="fas fa-hand-pointer"></i> Klik surat untuk membaca:D <i class="fas fa-sparkles"></i></div>
+                    <div class="letter-content preview-content">
+                        <h2 class="letter-title">Selamat Idul Fitri 1447 H</h2>
+                        <h3 class="letter-recipient">Deandra Afiqa Rafifa</h3>
+                        <p style="text-align: center; font-size: 0.75rem; color: #666; margin-top: 5px;">
+                            Minal Aidin Wal Faizin, mohon maaf lahir dan batin...<br>(Klik untuk buka penuh)
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="action-button" id="pullBtn"><i class="fas fa-heart"></i> <span id="pullBtnText">Tarik Surat</span></button>
+    </div>
+
+    <div class="letter-modal" id="letterModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <div class="letter-content">
+                <h2 class="letter-title">Selamat Hari Raya Idul Fitri 1447 H</h2>
+                <h3 class="letter-recipient">Deandra Afiqa Rafifa</h3>
+                
+                <div class="message-text">
+                    <p>Minal Aidin Wal Faizin, mohon maaf lahir dan batin.</p>
+                    <p>Di hari yang suci ini, aku mau minta maaf setulus hati atas semua salahku selama ini, terutama buat kesalahan fatal yang aku buat kemarin pagi. Aku sadar kata kataku waktu itu nggak pantes dan ngerusak mood bagus kamu, dan aku beneran ngerenungin itu seharian kemarin.</p>
+                    <p>Aku bikin ini bukan cuma buat sekadar ucapan, tapi buat ngebuktiin kalau aku beneran nggak ke mana mana. Aku tetep di sini buat kamu, bertahan sama pilihan aku, meskipun aku sadar aku masih jauh dari kata sempurna dan masih banyak kurangnya dalam ngetreat kamu dengan bener.</p>
+                    <p>Tolong jangan pernah ngerasa sendirian atau takut kehilangan, karena aku di sini bukan buat sebentar, tapi buat jalanin semuanya bareng kamu dalam jangka panjang. Semoga di hari kemenangan ini, maafku bisa diterima dan kita bisa mulai lembaran baru yang lebih baik lagi.</p>
+                    <p class="closing-pika">Selamat Lebaran buat kamu dan keluarga, Pika. Semoga hari ini penuh bahagiaa <i class="fas fa-heart pulsing-heart"></i>    - Pin</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script>
+        particlesJS.load('particles-js', 'particles.json', function() {
+            console.log('particles loaded');
+        });
+    </script>
+</body>
+</html>

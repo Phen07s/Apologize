@@ -1,0 +1,117 @@
+:root {
+    --primary-green: #064e3b;
+    --gold: #d97706;
+    --gold-light: #fde047;
+    --cream: #fff8e1;
+    --text-color: #333;
+    --heart-red: #e63946;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { font-family: 'Poppins', sans-serif; overflow: hidden; height: 100vh; color: var(--text-color); }
+
+.bg-image {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('https://static.vecteezy.com/system/resources/previews/011/947/032/large_2x/green-ramadan-abstract-background-with-mosque-and-golden-lights-free-vector.jpg');
+    background-size: cover; background-position: center; z-index: -2; filter: brightness(0.6);
+}
+
+.screen {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; justify-content: center; align-items: center; z-index: 50;
+    background: rgba(0, 0, 0, 0.3); backdrop-filter: blur(4px);
+    transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+.screen.hidden { opacity: 0; visibility: hidden; }
+
+.cover-content { text-align: center; color: #fff; padding: 20px; width: 100%; max-width: 600px; }
+.cover-title { font-family: 'Dancing Script', cursive; font-size: min(8vw, 3.5rem); color: var(--gold-light); text-shadow: 2px 2px 8px rgba(0,0,0,0.6); margin-bottom: min(4vw, 20px); line-height: 1.2; white-space: nowrap; }
+.moon-icon { font-size: min(7vw, 2.5rem); vertical-align: middle; margin-right: 10px; color: var(--gold-light); }
+.cover-subtitle { font-size: min(2.5vw, 1rem); line-height: 1.6; font-weight: 700; margin-bottom: min(8vw, 40px); text-shadow: 1px 1px 4px rgba(0,0,0,0.8); letter-spacing: 1px; }
+
+.back-button {
+    position: absolute; top: max(25px, env(safe-area-inset-top) + 10px); left: 20px;
+    background: rgba(255, 255, 255, 0.15); color: #fff; border: 2px solid #fff;
+    padding: 8px 18px; border-radius: 30px; cursor: pointer; font-family: 'Poppins', sans-serif;
+    font-weight: 600; font-size: 0.9rem; backdrop-filter: blur(5px); transition: all 0.3s ease; z-index: 100;
+}
+.back-button:hover { background: #fff; color: var(--primary-green); transform: scale(1.05); }
+.back-button i { margin-right: 5px; }
+
+.main-container { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100vh; position: relative; z-index: 10; opacity: 1; transition: opacity 0.8s ease; }
+.main-container.hidden { opacity: 0; pointer-events: none; }
+
+.heart-builder { position: absolute; top: -80px; width: 60px; height: 60px; opacity: 0; transition: all 0.5s ease; z-index: 15; }
+.heart-part { position: absolute; width: 30px; height: 50px; background: var(--heart-red); border-radius: 50px 50px 0 0; opacity: 0.1; transition: opacity 0.4s ease, transform 0.4s ease; }
+.heart-part.left { left: 0; transform: rotate(-45deg); transform-origin: 100% 100%; }
+.heart-part.right { left: 30px; transform: rotate(45deg); transform-origin: 0% 100%; }
+.heart-center { position: absolute; bottom: 5px; left: 28px; width: 4px; height: 4px; background: var(--heart-red); border-radius: 50%; opacity: 0; transition: all 0.4s ease 0.2s; }
+.heart-builder.stage-1 { opacity: 1; }
+.heart-builder.stage-1 .heart-part.left { opacity: 0.8; }
+.heart-builder.stage-2 .heart-part.right { opacity: 0.8; }
+.heart-builder.stage-2 .heart-part.left { opacity: 0.6; }
+.heart-builder.stage-3 .heart-part { opacity: 1; }
+.heart-builder.stage-3 .heart-center { opacity: 1; transform: scale(3); }
+.heart-builder.stage-3 { animation: heartbeat 1.2s infinite 0.5s; }
+.shake { animation: shake 0.4s ease; }
+@keyframes shake { 0% { transform: translate(1px, 1px); } 50% { transform: translate(-1px, -1px); } 100% { transform: translate(0, 0); } }
+
+.envelope-wrapper { position: relative; width: 300px; height: 200px; margin-bottom: 40px; perspective: 1000px; z-index: 10; }
+.envelope { position: relative; width: 100%; height: 100%; background-color: var(--primary-green); border-radius: 0 0 10px 10px; box-shadow: 0 15px 40px rgba(0,0,0,0.5); }
+.flap { position: absolute; top: 0; width: 100%; height: 100px; background-color: #043c2c; border-radius: 10px 10px 0 0; transform-origin: top; transition: transform 1s ease; z-index: 5; }
+.pocket { position: absolute; bottom: 0; width: 100%; height: 110px; background-color: #085a4a; border-radius: 0 0 10px 10px; z-index: 4; }
+
+.letter { position: absolute; width: 90%; height: 95%; background: var(--cream); top: 5px; left: 5%; border-radius: 5px; z-index: 2; padding: 15px; transform: scale(0.1) translateY(100px); opacity: 0; transition: transform 1.2s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 1s ease; transform-origin: bottom center; overflow: hidden; cursor: pointer; }
+.envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
+.envelope.open .letter { display: block; opacity: 1; z-index: 10; transform: scale(1) translateY(-280px); box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+.envelope.open .letter:hover { transform: scale(1.02) translateY(-280px); }
+
+.click-hint { background: rgba(217, 119, 6, 0.1); color: var(--gold); text-align: center; padding: 8px; font-size: 0.8rem; font-weight: 600; border-radius: 5px; margin-bottom: 10px; animation: pulse 1.5s infinite; }
+@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.03); } 100% { transform: scale(1); } }
+
+.pulsing-heart { color: var(--heart-red); display: inline-block; margin-left: 5px; font-size: 1.1rem; animation: heartbeat 1.2s infinite; }
+@keyframes heartbeat { 0% { transform: scale(1); } 20% { transform: scale(1.25); } 40% { transform: scale(1); } 60% { transform: scale(1.15); } 80% { transform: scale(1); } 100% { transform: scale(1); } }
+
+.love-rain {
+    position: fixed; top: -10vh; z-index: 1000; color: var(--heart-red); font-size: 1.5rem;
+    animation: fall linear forwards; pointer-events: none;
+}
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+.letter-modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(8px); z-index: 1000; display: flex; justify-content: center; align-items: center; opacity: 0; visibility: hidden; transition: all 0.4s ease; }
+.letter-modal.active { opacity: 1; visibility: visible; }
+.modal-content { background: var(--cream); width: 90%; max-width: 550px; max-height: 85vh; padding: 35px 25px; border-radius: 10px; position: relative; box-shadow: 0 15px 50px rgba(0,0,0,0.6); overflow-y: auto; transform: scale(0.8); transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+.letter-modal.active .modal-content { transform: scale(1); }
+.close-modal { position: absolute; top: 10px; right: 20px; font-size: 2.5rem; color: #999; cursor: pointer; line-height: 1; transition: 0.3s; }
+.close-modal:hover { color: #e63946; transform: scale(1.2); }
+
+.letter-title { font-family: 'Dancing Script', cursive; color: var(--primary-green); font-size: 1.8rem; text-align: center; margin-bottom: 5px; }
+.letter-recipient { color: var(--gold); font-size: 1.1rem; text-align: center; font-weight: 600; margin-bottom: 25px; }
+.message-text p { font-size: 0.95rem; line-height: 1.7; margin-bottom: 15px; text-align: justify; }
+.closing-pika { font-weight: 600; font-style: italic; color: var(--primary-green); margin-top: 25px; border-top: 1px dashed #ccc; padding-top: 15px; text-align: center;}
+
+.action-button { padding: 15px 35px; font-size: 1.05rem; font-weight: 600; background-color: var(--gold); color: #fff; border: none; border-radius: 50px; cursor: pointer; box-shadow: 0 5px 20px rgba(217, 119, 6, 0.5); transition: 0.3s ease; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 auto; z-index: 10; }
+.action-button:hover { background-color: #f59e0b; transform: translateY(-3px); }
+
+#particles-js { position: absolute; width: 100%; height: 100%; z-index: 1; }
+
+@media (max-width: 430px) {
+    .bg-image {
+        background-position: right center; 
+    }
+    
+    .action-button { padding: 12px 25px; font-size: 0.95rem; }
+    .back-button { padding: 6px 14px; font-size: 0.8rem; }
+    .envelope-wrapper { margin-top: 20px; transform: scale(0.95); margin-bottom: 30px; }
+    .envelope.open .letter { transform: scale(1) translateY(-220px); }
+    .envelope.open .letter:hover { transform: scale(1.02) translateY(-220px); }
+    .letter-title { font-size: 1.5rem; }
+    .letter-recipient { font-size: 0.95rem; margin-bottom: 15px; }
+    .modal-content { padding: 25px 15px; width: 95%; max-height: 80vh; }
+    .message-text p { font-size: 0.85rem; line-height: 1.6; }
+    .closing-pika { font-size: 0.85rem; margin-top: 20px; }
+    .close-modal { top: 5px; right: 15px; font-size: 2rem; }
+    .heart-builder { top: -60px; scale: 0.8; }
+}
