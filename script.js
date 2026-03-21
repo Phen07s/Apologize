@@ -11,8 +11,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const letterPreview = document.getElementById('letterPreview');
     const letterModal = document.getElementById('letterModal');
     const closeModal = document.getElementById('closeModal');
+    const bgMusic = document.getElementById('bgMusic');
 
     let clickCount = 0;
+
+    bgMusic.volume = 0.5;
 
     const resetHeartAndPull = () => {
         clickCount = 0;
@@ -43,6 +46,8 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     startBtn.addEventListener('click', () => {
+        bgMusic.play().catch(error => console.log("Autoplay diblokir"));
+        
         coverPage.classList.add('hidden');
         setTimeout(() => {
             mainContainer.classList.remove('hidden');
